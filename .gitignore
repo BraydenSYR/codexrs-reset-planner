@@ -1,0 +1,9 @@
+/.upstream/
+/target/
+/dist/
+/assets/planner.html
+/node_modules/
+__pycache__/
+.env*
+*.log
+.DS_Store

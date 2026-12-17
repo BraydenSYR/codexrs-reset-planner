@@ -1,0 +1,56 @@
+name: Test and package
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - run: node tests/engine.cjs
+      - name: Build plugin and verify protocol
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          ./scripts/build.sh
+          timeout 30 python3 tests/backend-wire.py
+      - name: Build official CLI and package
+        run: |
+          ./scripts/package.sh
+          python3 tests/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reset-planner-linux-x86_64
+          if-no-files-found: error
+          path: |
+            dist/*.tar.gz
+            dist/*.sha256
+            dist/reset-planner-preview.html
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix . --no-save --package-lock=false playwright-core@1.61.1
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+          python3 scripts/bundle.py --preview
+          node tests/ui.cjs
+          node tests/segments.cjs
+          node tests/proportion.cjs

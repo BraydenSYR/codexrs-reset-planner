@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 2,
+  "publisher": "xiaoyu",
+  "name": "reset-planner",
+  "displayName": "重置卡规划",
+  "version": "1.2.0",
+  "description": "按自然重置时间、卡片到期和订阅截止模拟本期用卡时机，不执行兑换或修改自动化设置。",
+  "license": "Apache-2.0",
+  "engines": { "codex-proxy-rs": "=3.64.0" },
+  "main": "bin/plugin",
+  "runtime": "trustedProcess",
+  "contributes": {
+    "management": { "version": 2 }
+  },
+  "resources": {
+    "assets/planner.html": "text/html",
+    "LICENSE": "text/plain",
+    "THIRD_PARTY_NOTICES.txt": "text/plain"
+  }
+}

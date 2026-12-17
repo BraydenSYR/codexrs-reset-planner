@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重置卡策略</title><style>/*STYLES*/</style></head><body>
+<div id="app">
+  <div class="art"><canvas id="sky" aria-hidden="true"></canvas></div>
+  <main>
+    <header><select id="accounts" aria-label="选择 GPT 账号"><option>读取账号…</option></select><button id="pool" title="账号总览" aria-label="账号总览"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button><small id="clock">北京时间</small><button id="refresh" aria-label="重新读取账号与库存" title="重新读取账号与库存"><svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-15-3M4 13a8 8 0 0 0 15 3"/></svg></button></header>
+    <section id="hero"><div id="label">读取账号…</div><h1 id="when"></h1><div id="numbers"></div></section>
+    <nav id="nav" aria-label="分析视图"><button data-view="plan">模拟</button><button data-view="compare">对比</button><button data-view="facts">账号</button></nav>
+    <section id="panel">
+      <div id="plan" hidden>
+        <div id="preset"><select id="howmany" aria-label="模拟用卡张数"></select><select id="which" aria-label="调整第几张卡"></select><button id="early">起点</button><button id="best">均衡推荐</button><button id="late">临期</button><button id="none">不用卡</button></div>
+        <div id="ruler"><div id="ticks"></div><div id="rail"><i id="marker"></i><i id="thumb"></i></div><output id="bubble" for="slider"></output><input id="slider" type="range" min="0" step="1" aria-label="模拟用卡时刻"><div id="days"></div></div>
+        <div id="nudge"><button id="minus">− 1 小时</button><button id="precise">精确设置</button><button id="plus">+ 1 小时</button></div>
+        <div id="strip"></div><div id="note" role="status"></div>
+      </div>
+      <div id="empty"><p>正在读取…</p></div>
+      <div id="compare" hidden></div><div id="facts" hidden></div><div id="adjust" hidden></div><div id="fleet" hidden></div><div id="scenario" hidden></div><div id="transfer" hidden></div>
+    </section>
+  </main>
+</div>
+<!--SCRIPTS--></body></html>
