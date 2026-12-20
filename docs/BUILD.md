@@ -1,6 +1,6 @@
 # 从源码构建
 
-插件 `xiaoyu.reset-planner` 1.2.0（Apache-2.0）面向 Codex Proxy RS 3.64.0，构建目标为 `x86_64-unknown-linux-gnu`。在 Linux x86_64（glibc）上从项目根目录执行：
+插件 `xiaoyu.reset-planner` 1.3.0（Apache-2.0）面向 Codex Proxy RS 3.64.0，构建目标为 `x86_64-unknown-linux-gnu`。在 Linux x86_64（glibc）上从项目根目录执行：
 
 ```bash
 rustup toolchain install 1.99.1 --profile minimal
@@ -27,7 +27,7 @@ CPR_PLUGIN=/absolute/path/to/cpr-plugin ./scripts/package.sh
 脚本调用 `scripts/bundle.py --preview` 检查 JavaScript 语法并生成正式页面和离线预览，再调用 `cpr-plugin package` 生成安装包及摘要，最后自动校验。可手动复核：
 
 ```bash
-(cd dist && sha256sum -c xiaoyu.reset-planner-1.2.0-x86_64-unknown-linux-gnu.tar.gz.sha256)
+(cd dist && sha256sum -c xiaoyu.reset-planner-1.3.0-x86_64-unknown-linux-gnu.tar.gz.sha256)
 ```
 
-安装使用 `dist/xiaoyu.reset-planner-1.2.0-x86_64-unknown-linux-gnu.tar.gz`。`dist/reset-planner-preview.html` 含演示数据，不在安装包内。离线构建需提前准备完整的 `.upstream/backend/` 和 Cargo 依赖缓存；已有对应版本的打包工具时可改用 `CPR_PLUGIN`。
+安装使用 `dist/xiaoyu.reset-planner-1.3.0-x86_64-unknown-linux-gnu.tar.gz`。`dist/reset-planner-preview.html` 含演示数据，不在安装包内。离线构建需提前准备完整的 `.upstream/backend/` 和 Cargo 依赖缓存；已有对应版本的打包工具时可改用 `CPR_PLUGIN`。

@@ -3,8 +3,8 @@
 const assert = require('node:assert/strict');
 const {runBrowserTest, openPreview, screenshotPath} = require('./ui.cjs');
 
-const duration = 1798780800 - 1797436800;
-const naturalReset = 1797894027 - 1797436800;
+const duration = 16 * 86400;
+const naturalReset = 5 * 86400;
 
 function measure(slider) {
   const bar = document.querySelector('#strip .bar');

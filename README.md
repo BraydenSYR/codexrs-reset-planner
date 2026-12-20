@@ -8,11 +8,14 @@
 
 ## 试一个例子
 
-打开[演示页](https://braydensyr.github.io/codexrs-reset-planner/)，切到「开发」账号，点击「对比」。这组示例中，不用卡可刷新 2 次，一张卡均衡方案为 3 次，两张卡为 4 次。回到「模拟」试着把第一张卡往前拖，观察哪一段时间会缩短。所有示例均为合成数据，不需要登录。
+打开[演示页](https://braydensyr.github.io/codexrs-reset-planner/)，切到「开发」账号，点击「对比」。这组示例中，不用卡可刷新 2 次，一张卡均衡方案为 3 次，两张卡为 4 次。回到「模拟」试着把第一张卡往前拖，观察哪一段时间会缩短。当前演示采用虚构账号和 2030 年 6 月的模拟时间，不需要登录。
+
+想模拟一次计划外重置？打开「额外重置」，输入 `2030-06-04 08:00` 并点「插入重置」。选择「查看模拟」→「不用卡」，可以看到紫色时段从 6 月 4 日 08:00 开始，下一次自然刷新移至 6 月 11 日 08:00。
 
 ![双卡对比：不用卡、原生计划、当前模拟和均衡方案](docs/compare.png)
 
 - **模拟**：自由拖动，按小时微调或精确到秒。多卡时可单独选择第几张卡。界面时间为北京时间（UTC+8）。
+- **额外重置**：输入预计的官方重置时间（北京时间），点「插入重置」。可逐条修改、删除，最多 32 个。紫色时段从额外重置开始；模拟不耗卡，假设周周期从此刻重新开始。与自然刷新或用卡同秒只算一次。每次修改后按推荐重新排卡；仅影响当前账号，本页重新读取后清空。
 - **对比**：先在当前订阅期内争取更多刷新，再让被截断的时段和尾段中最短的一段尽量长。相同条件下优先较早的用卡时间。
 - **账号**：查看库存、订阅截止、周重置和原生自动化状态。数据不全时可手动试算单卡，或用只含时间与周期的 JSON 复算。
 
@@ -24,7 +27,7 @@
 | --- | --- | --- | --- |
 | `xiaoyu.reset-planner` | Codex Proxy RS **3.64.0**（精确匹配） | Linux x86_64 · glibc | Management v2 · trustedProcess |
 
-1. 在宿主「插件管理」中选择安装 → **GitHub**，填写 `BraydenSYR/codexrs-reset-planner`，指定标签 `v1.2.0`。也可从 [Releases](https://github.com/BraydenSYR/codexrs-reset-planner/releases) 下载 `xiaoyu.reset-planner-…tar.gz` 后直接上传，**不要解压，也不要选 Source code**。
+1. 在宿主「插件管理」中选择安装 → **GitHub**，填写 `BraydenSYR/codexrs-reset-planner`，指定标签 `v1.3.0`。也可从 [Releases](https://github.com/BraydenSYR/codexrs-reset-planner/releases) 下载 `xiaoyu.reset-planner-…tar.gz` 后直接上传，**不要解压，也不要选 Source code**。
 2. 核对发布者 `xiaoyu`、版本、平台和 SHA-256，确认信任后安装。已安装旧版时，在原实例中确认切换版本。
 3. 确认实例启用并发布，打开「重置卡规划」。无须填写 API Key，也不需要配置模型绑定。
 

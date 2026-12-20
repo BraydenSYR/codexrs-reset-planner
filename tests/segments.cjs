@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const {runBrowserTest, openPreview, screenshotPath} = require('./ui.cjs');
 
-const duration = 1798780800 - 1797436800;
+const duration = 16 * 86400;
 const cases = [
   [45240, '12小时34分'], [1, '1秒'], [59, '59秒'], [3600, '1小时'], [107 * 3600, '4天11小时']
 ];
